@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const images = [
+  '/assets/img/portfolio/portfolio1.jpg',
+  '/assets/img/portfolio/portfolio2.jpg',
+  '/assets/img/portfolio/portfolio3.jpg',
+  '/assets/img/portfolio/portfolio4.jpg',
+  '/assets/img/portfolio/portfolio5.jpg',
+  '/assets/img/portfolio/portfolio6.jpg',
+];
+
+const description = 'Découvrez les réalisations BE WEB : sites vitrines professionnels pour artisans en Belgique.';
+---
+<BaseLayout title="Réalisations" description={description} url="/realisations">
+  <section class="section">
+    <div class="container">
+      <span class="badge">Portfolio</span>
+      <h1 class="section-title">Nos réalisations</h1>
+      <p>Une sélection de sites vitrines réalisés pour des artisans et indépendants.</p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="gallery">
+        {images.map((image, index) => (
+          <button type="button" class="gallery-item" data-src={image} aria-label={`Voir réalisation ${index + 1}`}>
+            <img src={image} alt={`Réalisation ${index + 1}`} loading="lazy" />
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu réalisation">
+    <img src="" alt="Aperçu réalisation" />
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-block">
+        <h2>Vous souhaitez votre site sur mesure ?</h2>
+        <p>Discutons ensemble de votre projet et de vos objectifs de visibilité.</p>
+        <div class="badges">
+          <a class="button" href="/contact">Contactez-nous</a>
+          <a class="button secondary" href="tel:+32493350544">Appeler maintenant</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const lightbox = document.querySelector('.lightbox');
+    const lightboxImg = lightbox?.querySelector('img');
+    const buttons = document.querySelectorAll('.gallery-item');
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const src = button.getAttribute('data-src');
+        if (lightbox && lightboxImg && src) {
+          lightboxImg.src = src;
+          lightbox.classList.add('open');
+        }
+      });
+    });
+
+    lightbox?.addEventListener('click', () => {
+      lightbox.classList.remove('open');
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        lightbox?.classList.remove('open');
+      }
+    });
+  </script>
+</BaseLayout>

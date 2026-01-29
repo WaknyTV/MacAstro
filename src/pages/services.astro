@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const services = [
+  {
+    title: 'Création de site internet',
+    text: "Sites vitrine d'une ou plusieurs pages, optimisés pour la visibilité locale. Un site 100% à vous. Nous concevons des sites internet 100 % personnalisés, rapides et modernes, parfaitement adaptés aux besoins des artisans et indépendants. Aucun thème préfabriqué, aucun abonnement.",
+    image: '/assets/img/services/siteweb.jpg',
+  },
+  {
+    title: 'Gestion des réseaux sociaux',
+    text: 'Nous nous occupons de tout. Nous créons du contenu et des publications engageantes pour vous.',
+    image: '/assets/img/services/reseaux.jpg',
+  },
+  {
+    title: 'Support technique & marketing',
+    text: "Assistance, mises à jour, améliorations et conseils marketing pour faire évoluer votre site dans le temps, sans contrainte. Création de cartes de visite, flyers parfaitement alignés avec votre image de marque.",
+    image: '/assets/img/services/support.jpg',
+  },
+  {
+    title: 'Stratégies Digitales',
+    text: 'Conseils et accompagnement pour structurer votre présence en ligne, améliorer votre image et générer plus de contacts. Comment attirer les bons clients, où communiquer, et avec quels outils.',
+    image: '/assets/img/services/strategies.jpg',
+  },
+];
+
+const description = 'Découvrez les services BE WEB : sites internet sur mesure, réseaux sociaux, support technique et stratégies digitales.';
+const keywords = [
+  'création site internet artisan Belgique',
+  'agence web Belgique',
+  'gestion des réseaux sociaux Belgique',
+  'support technique site web',
+  'stratégies digitales artisan',
+].join(', ');
+---
+<BaseLayout title="Services" description={description} keywords={keywords} url="/services">
+  <section class="section">
+    <div class="container">
+      <span class="badge">Nos services</span>
+      <h1 class="section-title">Des solutions digitales pour artisans et indépendants</h1>
+      <p>BE WEB vous accompagne sur toute la chaîne : création de site, visibilité locale et stratégie digitale.</p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="grid two">
+        {services.map((service) => (
+          <article class="card">
+            <img src={service.image} alt={`Service ${service.title}`} loading="lazy" />
+            <h2>{service.title}</h2>
+            <p>{service.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-block">
+        <h2>Un projet en tête ?</h2>
+        <p>Contactez-nous et obtenez un accompagnement complet, sans abonnement.</p>
+        <div class="badges">
+          <a class="button" href="/contact">Contactez-nous</a>
+          <a class="button secondary" href="tel:+32493350544">Appeler maintenant</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

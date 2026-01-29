@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const description = 'Découvrez BE WEB, jeune équipe belge dynamique à l’écoute des artisans.';
+---
+<BaseLayout title="À propos" description={description} url="/a-propos">
+  <section class="section">
+    <div class="container hero">
+      <div>
+        <span class="badge">Confiance & proximité</span>
+        <h1>Une équipe belge, proche des artisans</h1>
+        <p>
+          Jeune équipe belge, dynamique et à l'écoute du client. Disponible dans toute la Belgique et plus.
+        </p>
+        <p>
+          Nous accompagnons les artisans et indépendants avec des solutions claires, professionnelles et sans abonnement.
+        </p>
+        <div class="badges">
+          <a class="button" href="/contact">Contactez-nous</a>
+          <a class="button secondary" href="tel:+32493350544">Appeler maintenant</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="/assets/img/apropos/apropos.webp" alt="Équipe BE WEB" loading="lazy" />
+        <div class="card">
+          <h3>Nos engagements</h3>
+          <ul class="list-check">
+            <li><span>✔</span> Accompagnement complet</li>
+            <li><span>✔</span> Transparence et efficacité</li>
+            <li><span>✔</span> Sites web 100% sur mesure</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <h2 class="section-title">Nos labels de confiance</h2>
+      <div class="grid three">
+        <article class="card">
+          <h3>Écoute active</h3>
+          <p>Chaque projet démarre par une phase d'écoute pour comprendre votre métier et vos clients.</p>
+        </article>
+        <article class="card">
+          <h3>Disponibilité</h3>
+          <p>Nous restons disponibles partout en Belgique avec un support humain et réactif.</p>
+        </article>
+        <article class="card">
+          <h3>Qualité premium</h3>
+          <p>Un design simpliste, intuitif et premium, pensé pour inspirer confiance.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-block">
+        <h2>Parlons de votre projet</h2>
+        <p>Nous sommes prêts à construire un site web qui met en valeur votre activité.</p>
+        <div class="badges">
+          <a class="button" href="/contact">Contactez-nous</a>
+          <a class="button secondary" href="tel:+32493350544">Appeler maintenant</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

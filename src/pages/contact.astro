@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const description = 'Contactez BE WEB : téléphone, email et horaires pour votre projet digital.';
+---
+<BaseLayout title="Contact" description={description} url="/contact">
+  <section class="section">
+    <div class="container">
+      <span class="badge">Contact</span>
+      <h1 class="section-title">Parlons de votre projet</h1>
+      <p>Nous sommes disponibles du lundi au dimanche, de 7h à 20h.</p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container grid two">
+      <div class="card">
+        <h2>Coordonnées</h2>
+        <div class="contact-list">
+          <div>
+            <strong>Adresse</strong>
+            <p>44 avenue de maire, 7500 Tournai, Belgique</p>
+          </div>
+          <div>
+            <strong>Téléphone</strong>
+            <p>
+              <a href="tel:+32493350544">+32 493 35 05 44</a>
+              <button class="copy-button" type="button" data-copy="+32 493 35 05 44">Copier le numéro</button>
+            </p>
+          </div>
+          <div>
+            <strong>Email</strong>
+            <p>
+              <a href="mailto:quentin@be-web.be">quentin@be-web.be</a>
+              <button class="copy-button" type="button" data-copy="quentin@be-web.be">Copier l’email</button>
+            </p>
+          </div>
+          <div>
+            <strong>Réseaux</strong>
+            <p>
+              <a href="https://www.facebook.com/agency.be.web/" target="_blank" rel="noreferrer">Facebook</a>
+              ·
+              <a href="https://www.instagram.com/agency.be.web/" target="_blank" rel="noreferrer">Instagram</a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Pourquoi nous contacter ?</h2>
+        <ul class="list-check">
+          <li><span>✔</span> Réponse rapide et humaine.</li>
+          <li><span>✔</span> Devis clair et personnalisé.</li>
+          <li><span>✔</span> Accompagnement complet du début à la fin.</li>
+        </ul>
+        <div class="badges">
+          <a class="button" href="tel:+32493350544">Appeler maintenant</a>
+          <a class="button secondary" href="mailto:quentin@be-web.be">Envoyer un email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const copyButtons = document.querySelectorAll('.copy-button');
+    copyButtons.forEach((button) => {
+      button.addEventListener('click', async () => {
+        const value = button.getAttribute('data-copy');
+        if (!value) return;
+        try {
+          await navigator.clipboard.writeText(value);
+          button.textContent = 'Copié !';
+          setTimeout(() => {
+            button.textContent = button.getAttribute('data-copy')?.includes('@')
+              ? 'Copier l’email'
+              : 'Copier le numéro';
+          }, 1600);
+        } catch (error) {
+          button.textContent = 'Copie impossible';
+        }
+      });
+    });
+  </script>
+</BaseLayout>
